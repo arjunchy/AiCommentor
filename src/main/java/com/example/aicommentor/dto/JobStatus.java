@@ -1,0 +1,5 @@
+package com.example.aicommentor.dto;
+
+public enum JobStatus {
+    QUEUED, COMPLETED, PROJECT_SCANNED, GIT_ENVIRONMENT_SET, PROCESSING, COMMENTS_GENERATED_BY_AI, FILE_PROCCESSED, FAILED
+}
