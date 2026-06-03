@@ -36,7 +36,7 @@ public interface JobFileRepository extends JpaRepository<JobFile, String> {
        FROM JobFile jf
        JOIN jf.methods fm
        WHERE jf.id = :jobFileId
-       AND fm.jobStatus <> 'COMPLETED'
+       AND fm.jobStatus <> com.example.aicommentor.dto.JobStatus.COMPLETED
        """)
     boolean allMethodsProcessed(@Param("jobFileId") String jobFileId);
 }

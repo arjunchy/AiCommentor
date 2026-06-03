@@ -58,7 +58,8 @@ public class JobFileServiceImp implements JobFileService{
 
     @Override
     public JobFile getComplete(String jobFileId) {
-        return getJobFileWithMethods(jobFileId);
+        return jobFileRepository.getComplete(jobFileId)
+                .orElseThrow(() -> new RuntimeException("Job File not found: " + jobFileId));
     }
 
     @Override

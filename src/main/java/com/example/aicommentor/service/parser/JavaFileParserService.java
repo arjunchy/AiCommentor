@@ -57,7 +57,7 @@ public class JavaFileParserService implements FileParser {
 
                     if (method.getBody().isEmpty()) continue;
 
-                    String methodHash = HashUtils.getMethodHash(clazz, method);
+                    String methodHash = HashUtils.getMethodHashFromNode(method);
 
                     // ✅ check DB to avoid duplicates
                     boolean exists = fileMethodService.existsByMethodHash(methodHash);

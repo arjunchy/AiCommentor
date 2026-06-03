@@ -1,6 +1,10 @@
 package com.example.aicommentor.event;
 
-public record GitEnvPreparedEvent(
-        String jobId,
-        String message
-) {}
+import com.example.aicommentor.dto.JobStatus;
+
+public record GitEnvPreparedEvent(String jobId, String message) implements ProjectEvent {
+    @Override
+    public JobStatus status() {
+        return JobStatus.GIT_ENVIRONMENT_SET;
+    }
+}

@@ -124,7 +124,7 @@ public class ProjectFileService implements FileService {
 
             for (MethodDeclaration method : clazz.getMethods()) {
 
-                var methodHash = HashUtils.getMethodHash(clazz, method);
+                String methodHash = HashUtils.getMethodHashFromNode(method);
 
                 var fileMethod = jobFile.getMethods()
                         .stream()

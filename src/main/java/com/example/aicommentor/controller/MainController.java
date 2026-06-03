@@ -10,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-@Data
 @RequiredArgsConstructor  // ← Keep this one only
 @RestController
 @RequestMapping("/api/comments")

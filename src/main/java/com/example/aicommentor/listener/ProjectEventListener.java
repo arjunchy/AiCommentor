@@ -105,26 +105,36 @@ public class ProjectEventListener {
         List<MethodComment> comments =
                 methodCommentRepository.findByFileMethod_JobFile_Id(event.jobFileId());
 
+        // ── DEBUG ──────────────────────────────────────────
+        log.info("📦 Comments in DB: {}", comments.size());
+        log.info("📄 Methods in AST: {}", cu.findAll(MethodDeclaration.class).size());
+
+        cu.findAll(MethodDeclaration.class).forEach(method -> {
+            String astHash = HashUtils.getMethodHashFromNode(method);
+            log.info("🔑 AST hash [{}]: {}", method.getNameAsString(), astHash);
+        });
+
+        comments.forEach(c ->
+                log.info("🗄️ DB hash: {}", c.getExpressionHash())
+        );
+        // ── END DEBUG ──────────────────────────────────────
+
         cu.findAll(MethodDeclaration.class).forEach(method -> {
 
             String methodHash = HashUtils.getMethodHashFromNode(method);
 
             comments.stream()
-                    .filter(c -> c.getExpressionHash().equals(methodHash)) // ✅ FIXED
+                    .filter(c -> c.getExpressionHash().equals(methodHash))
                     .findFirst()
                     .ifPresent(comment -> {
-
+                        log.info("✅ Hash matched! Writing comment to method: {}", method.getNameAsString());
                         method.setBlockComment(comment.getCommentContent());
                     });
         });
 
-        // ✅ ONLY ONE WRITE
         fileService.writeFile(filePath, cu.toString());
 
         log.info("✅ File updated successfully");
-
-        // ❌ REMOVE THIS LINE (VERY IMPORTANT)
-        // fileService.uploadFile(event.jobId(), event.jobFileId());
     }
 
     // =========================

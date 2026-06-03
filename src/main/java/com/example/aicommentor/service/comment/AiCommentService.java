@@ -7,6 +7,8 @@ import com.example.aicommentor.model.FileMethod;
 import com.example.aicommentor.model.MethodComment;
 import com.example.aicommentor.service.filemethod.FileMethodCacheService;
 import com.example.aicommentor.service.filemethod.FileMethodService;
+import com.example.aicommentor.service.jobfile.JobFileService;
+import com.example.aicommentor.service.jobfile.JobFileServiceImp;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -23,6 +25,7 @@ public class AiCommentService implements CommentService {
     private final ChatClient chatClient;
     private final ApplicationEventPublisher eventPublisher;
     private final com.example.aicommentor.service.comment.MethodCommentsService methodCommentsService;
+    private final JobFileService jobFileService;
 
     @Override
     public void generate(String jobId, String jobFileId, String methodId) {
@@ -112,5 +115,12 @@ public class AiCommentService implements CommentService {
                         "Comment saved"
                 )
         );
+
+        boolean allDone = jobFileService.allMethodsProcessed(jobFileId);
+        if (allDone) {
+            eventPublisher.publishEvent(
+                    new FileReadyForWriteEvent(jobId, jobFileId, "All comments saved")
+            );
+        }
     }
 }
